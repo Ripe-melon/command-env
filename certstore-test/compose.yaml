@@ -1,0 +1,21 @@
+name: certstore-test
+services:
+  certstore:
+    build: .
+    image: certstore-test:local
+    container_name: certstore-test
+    hostname: certstore-test
+    restart: unless-stopped
+    environment:
+      - KFUSER_PASSWORD=${KFUSER_PASSWORD}
+    volumes:
+      - certs:/certs
+    ports:
+      - "127.0.0.1:10443:443"
+    networks:
+      - certstore-net
+networks:
+  certstore-net:
+    external: true
+volumes:
+  certs:

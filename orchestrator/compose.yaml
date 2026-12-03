@@ -1,0 +1,23 @@
+name: orchestrator
+services:
+  orchestrator:
+    container_name: uo-mac-01
+    hostname: uo-mac-01
+    image: repo.keyfactor.com/images/command/universal-orchestrator:26.2.1
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      - COMMAND_AGENTS_URL=https://vm-command-01.tail38eafb.ts.net/KeyfactorAgents
+      - ORCHESTRATOR_NAME=uo-mac-01
+      - BEARER_TOKEN_URL=https://mac-lab.tail38eafb.ts.net:1443/realms/keyfactor/protocol/openid-connect/token
+      - CLIENTID=command-orchestrator-mac
+      - CLIENT_SECRET=${CLIENT_SECRET}
+      - LOG_LEVEL=Debug
+    volumes:
+      - ./extensions/remote-file/net10.0:/app/extensions/remote-file:ro
+      - ./trust/ca-bundle.crt:/etc/pki/tls/certs/ca-bundle.crt:ro
+    networks:
+      - certstore-net
+networks:
+  certstore-net:
+    name: certstore-net
