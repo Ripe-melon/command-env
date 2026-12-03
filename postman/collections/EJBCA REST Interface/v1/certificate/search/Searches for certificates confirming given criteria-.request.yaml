@@ -1,0 +1,29 @@
+$kind: http-request
+name: Searches for certificates confirming given criteria.
+description: Insert as many search criteria as needed. A reference about allowed values for criteria could be found below, under SearchCertificateCriteriaRestRequest model.
+url: "{{baseUrl}}/v1/certificate/search"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "max_number_of_results": 10,
+      "criteria": [
+        {
+          "property": "CERTIFICATE_PROFILE",
+          "value": "ENDUSER",
+          "operation": "EQUAL"
+        },
+        {
+          "property": "CERTIFICATE_PROFILE",
+          "value": "ENDUSER",
+          "operation": "EQUAL"
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Searches for certificates confirming given criteria-.resources/examples
+order: 1000

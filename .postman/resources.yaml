@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: d214560c-593b-4faa-8869-fbb71784c081
+
+cloudResources:
+  collections:
+    ../postman/collections/EJBCA REST Interface: a6fbf653-0061-4ae9-8f85-9885e84033c8
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

@@ -1,0 +1,291 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/approval/:request_id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: request_id
+      value: "12345"
+      description: The ID of the approval request
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": "1234",
+        "request_type": "Add End Entity",
+        "request_date": "2025-01-01 13:59:00+01:00",
+        "expiration_date": "2025-01-02 13:59:00+01:00",
+        "end_entity_name": "username",
+        "status": "PENDING",
+        "total_steps": 1,
+        "performed_steps": [
+          {
+            "step_number": 1,
+            "partition_list": [
+              {
+                "name": "Partition name",
+                "partition_identifier": 123456,
+                "approval_action": "APPROVED",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "property_list": [
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  },
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Partition name",
+                "partition_identifier": 123456,
+                "approval_action": "APPROVED",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "property_list": [
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  },
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "approval_list": [
+              {
+                "approval_action": "string",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "remaining_approvals": 2,
+                "can_approve": true
+              },
+              {
+                "approval_action": "string",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "remaining_approvals": 2,
+                "can_approve": true
+              }
+            ]
+          },
+          {
+            "step_number": 1,
+            "partition_list": [
+              {
+                "name": "Partition name",
+                "partition_identifier": 123456,
+                "approval_action": "APPROVED",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "property_list": [
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  },
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Partition name",
+                "partition_identifier": 123456,
+                "approval_action": "APPROVED",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "property_list": [
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  },
+                  {
+                    "label": "string",
+                    "value": "string",
+                    "type": "string",
+                    "possible_values": [
+                      "string",
+                      "string"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "approval_list": [
+              {
+                "approval_action": "string",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "remaining_approvals": 2,
+                "can_approve": true
+              },
+              {
+                "approval_action": "string",
+                "approval_date": "2025-01-01 14:55:00+01:00",
+                "approval_admin": "CN=RAAdmin",
+                "approval_comment": "Approved after verification",
+                "remaining_approvals": 2,
+                "can_approve": true
+              }
+            ]
+          }
+        ],
+        "next_step": {
+          "step_number": 1,
+          "partition_list": [
+            {
+              "name": "Partition name",
+              "partition_identifier": 123456,
+              "approval_action": "APPROVED",
+              "approval_date": "2025-01-01 14:55:00+01:00",
+              "approval_admin": "CN=RAAdmin",
+              "approval_comment": "Approved after verification",
+              "property_list": [
+                {
+                  "label": "string",
+                  "value": "string",
+                  "type": "string",
+                  "possible_values": [
+                    "string",
+                    "string"
+                  ]
+                },
+                {
+                  "label": "string",
+                  "value": "string",
+                  "type": "string",
+                  "possible_values": [
+                    "string",
+                    "string"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Partition name",
+              "partition_identifier": 123456,
+              "approval_action": "APPROVED",
+              "approval_date": "2025-01-01 14:55:00+01:00",
+              "approval_admin": "CN=RAAdmin",
+              "approval_comment": "Approved after verification",
+              "property_list": [
+                {
+                  "label": "string",
+                  "value": "string",
+                  "type": "string",
+                  "possible_values": [
+                    "string",
+                    "string"
+                  ]
+                },
+                {
+                  "label": "string",
+                  "value": "string",
+                  "type": "string",
+                  "possible_values": [
+                    "string",
+                    "string"
+                  ]
+                }
+              ]
+            }
+          ],
+          "approval_list": [
+            {
+              "approval_action": "string",
+              "approval_date": "2025-01-01 14:55:00+01:00",
+              "approval_admin": "CN=RAAdmin",
+              "approval_comment": "Approved after verification",
+              "remaining_approvals": 2,
+              "can_approve": false
+            },
+            {
+              "approval_action": "string",
+              "approval_date": "2025-01-01 14:55:00+01:00",
+              "approval_admin": "CN=RAAdmin",
+              "approval_comment": "Approved after verification",
+              "remaining_approvals": 2,
+              "can_approve": true
+            }
+          ]
+        },
+        "certificate_profile_name": "ENDUSER",
+        "end_entity_profile_name": "ExampleEEP",
+        "issuer_dn": "CN=ExampleCA,O=Sample,C=SE",
+        "subject_dn": "CN=ExampleCA,O=Sample,C=SE",
+        "key_algorithm": "RSA 2048",
+        "token": "P12",
+        "reason": "Unspecified",
+        "ca_name": "ManagementCA",
+        "serial_number": "12345",
+        "email": "a@domain.com",
+        "invalidity_date": "yyyy-MM-dd HH:mm:ssXXX",
+        "key_recoverable": "Yes",
+        "subject_name_log_redaction": "false",
+        "revocation_date": "yyyy-MM-dd HH:mm:ssXXX",
+        "end_entity_status": "NEW",
+        "send_notification": "Yes",
+        "subject_directory_attributes": "NOVALUE",
+        "subject_alternative_name": "NOVALUE",
+        "acme_account_id": "1",
+        "ca_id": "1",
+        "end_entity_profile_id": "1",
+        "name_constraints_excluded": "ABC",
+        "name_constraints_permitted": "ABC",
+        "certificate_extension_data": "1.5.6.value=Value"
+      }
+order: 1000

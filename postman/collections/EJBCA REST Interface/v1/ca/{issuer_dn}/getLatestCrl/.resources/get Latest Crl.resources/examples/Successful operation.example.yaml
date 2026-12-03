@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/ca/:issuer_dn/getLatestCrl?deltaCrl=true&crlPartitionIndex=0"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: deltaCrl
+      value: "true"
+      description: true to get the latest deltaCRL, false to get the latest complete CRL
+    - key: crlPartitionIndex
+      value: "0"
+      description: the CRL partition index
+  pathVariables:
+    - key: issuer_dn
+      value: string
+      description: the CRL issuers DN (CAs subject DN)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "crl": "TUlJRVYuLi5TcVFQRQ==",
+        "response_format": "DER"
+      }
+order: 1000

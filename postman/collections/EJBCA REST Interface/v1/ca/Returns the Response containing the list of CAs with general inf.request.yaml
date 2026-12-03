@@ -1,0 +1,14 @@
+$kind: http-request
+name: Returns the Response containing the list of CAs with general information per CA as Json
+description: Returns the Response containing the list of CAs with general information per CA as Json
+url: "{{baseUrl}}/v1/ca?includeExternal=true"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: includeExternal
+    value: "true"
+    description: true to get external (i.e. imported) cartificates, false to not get external (i.e. imported) certificates
+settings: {}
+examples: ./.resources/Returns the Response containing the list of CAs with general inf.resources/examples
+order: 4000

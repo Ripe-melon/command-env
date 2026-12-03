@@ -1,0 +1,20 @@
+$kind: http-request
+description: Revokes all certificates associated with given end entity name with specified reason code (see RFC 5280 Section 5.3.1), and optionally deletes the end entity
+url: "{{baseUrl}}/v1/endentity/:endentity_name/revoke"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: endentity_name
+    value: string
+    description: Name of the end entity
+body:
+  type: json
+  content: |-
+    {
+      "reason_code": 2,
+      "delete": true
+    }
+settings: {}
+examples: ./.resources/Revokes all end entity certificates.resources/examples
+order: 1000

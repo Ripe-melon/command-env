@@ -1,0 +1,49 @@
+$kind: http-request
+description: Allows an administrator to approve or reject an approval request given a request ID.
+url: "{{baseUrl}}/v1/approval/:request_id/process"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: request_id
+    value: "2119"
+    description: The ID of the approval request to process
+body:
+  type: json
+  content: |-
+    {
+      "approve": true,
+      "comment": "Approved after verification",
+      "approval_partitions": [
+        {
+          "partition_identifier": 123456,
+          "property_list": [
+            {
+              "label": "string",
+              "value": "string"
+            },
+            {
+              "label": "string",
+              "value": "string"
+            }
+          ]
+        },
+        {
+          "partition_identifier": 123456,
+          "property_list": [
+            {
+              "label": "string",
+              "value": "string"
+            },
+            {
+              "label": "string",
+              "value": "string"
+            }
+          ]
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Process (approve or reject) an approval request.resources/examples
+order: 1000

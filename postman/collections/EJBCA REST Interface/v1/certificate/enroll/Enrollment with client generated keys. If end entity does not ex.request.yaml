@@ -1,0 +1,61 @@
+$kind: http-request
+name: Enrollment with client generated keys. If end entity does not exist, it will be created.
+description: |-
+  Enroll for a certificate given a PEM encoded  PUBLICKEY, PKCS10, CRMF, SPKAC, or CVC. 
+  Response Format is 'DER' (default when excluded) or 'PKCS7' in base64 encoded PEM format
+url: "{{baseUrl}}/v1/certificate/enroll"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "certificate_request": "MIICh...V8shQ== OR -----BEGIN CERTIFICATE REQUEST-----\nMIICh...V8shQ==\n-----END CERTIFICATE REQUEST-----",
+      "include_chain": false,
+      "certificate_request_type": "PUBLICKEY, PKCS10, CRMF, SPKAC, or CVC",
+      "response_format": "DER",
+      "end_entity": {
+        "username": "JohnDoe",
+        "password": "foo123",
+        "subject_dn": "CN=John Doe,SURNAME=Doe,GIVENNAME=John,C=SE",
+        "subject_alt_name": "rfc822Name=john.doe@example.com",
+        "email": "john.doe@example.com",
+        "extension_data": [
+          {
+            "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+            "value": "3003020105/2022-12-13 00:00:00"
+          },
+          {
+            "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+            "value": "3003020105/2022-12-13 00:00:00"
+          }
+        ],
+        "custom_data": [
+          {
+            "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+            "value": "3003020105/2022-12-13 00:00:00"
+          },
+          {
+            "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+            "value": "3003020105/2022-12-13 00:00:00"
+          }
+        ],
+        "ca_name": "ExampleCA",
+        "certificate_profile_name": "ENDUSER",
+        "end_entity_profile_name": "ExampleEEP",
+        "token": "P12",
+        "account_binding_id": "1234567890",
+        "key_recoverable": false,
+        "status": "NEW",
+        "send_notification": false,
+        "start_time": "ISO 8601 Date string, eg. '2023-06-15 14:07:09'",
+        "end_time": "ISO 8601 Date string, eg. '2023-06-15 14:07:09'",
+        "certificate_serial_number": 1234567890,
+        "card_number": "1234567890"
+      }
+    }
+settings: {}
+examples: ./.resources/Enrollment with client generated keys. If end entity does not ex.resources/examples
+order: 1000

@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/system/service/:service_name/run"
+  method: PUT
+  pathVariables:
+    - key: service_name
+      value: string
+      description: Name of the service to run
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/generatekeys"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: cryptotoken_name
+      value: string
+      description: Name of the token to generate keys for
+  body:
+    type: json
+    content: |-
+      {
+        "key_pair_alias": "signKey",
+        "key_alg": "RSA",
+        "key_spec": "4096",
+        "key_usage": "SIGN"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

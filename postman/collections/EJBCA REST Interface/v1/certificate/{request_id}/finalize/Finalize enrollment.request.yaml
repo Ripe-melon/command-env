@@ -1,0 +1,23 @@
+$kind: http-request
+description: Finalizes enrollment after administrator approval using request Id
+url: "{{baseUrl}}/v1/certificate/:request_id/finalize"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: request_id
+    value: "2119"
+    description: Approval request id
+body:
+  type: json
+  content: |-
+    {
+      "response_format": "P12",
+      "password": "foo123",
+      "key_alg": "RSA",
+      "key_spec": "4096"
+    }
+settings: {}
+examples: ./.resources/Finalize enrollment.resources/examples
+order: 1000

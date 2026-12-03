@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/ca_management/:ca_name/activate"
+  method: PUT
+  pathVariables:
+    - key: ca_name
+      value: string
+      description: Name of the CA to activate
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

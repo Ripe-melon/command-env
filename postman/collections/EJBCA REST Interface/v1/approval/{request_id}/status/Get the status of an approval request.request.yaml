@@ -1,0 +1,15 @@
+$kind: http-request
+description: |-
+  Returns the status of the specified approval request. 
+   Possible status values: PENDING, APPROVED, REJECTED, EXPIRED. 
+url: "{{baseUrl}}/v1/approval/:request_id/status"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: request_id
+    value: "12345"
+    description: The ID of the approval request
+settings: {}
+examples: ./.resources/Get the status of an approval request.resources/examples
+order: 1000

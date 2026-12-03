@@ -1,0 +1,32 @@
+$kind: http-request
+name: Get the configuration as a ZIP file.
+description: Returns a zip archive of YAML files.
+url: "{{baseUrl}}/v1/configdump/configdump.zip?ignoreerrors=false&defaults=false&externalcas=false&exportCasForPeerImport=false&include=string&exclude=string"
+method: GET
+headers:
+  Accept: application/zip
+queryParams:
+  - key: ignoreerrors
+    value: "false"
+    description: Print a warning instead of aborting and throwing an exception on errors.
+  - key: defaults
+    value: "false"
+    description: Also include fields having the default value.
+  - key: externalcas
+    value: "false"
+    description: Enables export of external CAs (i.e. CAs where there's only a certificate and nothing else)
+  - key: exportCasForPeerImport
+    value: "false"
+    description: Export an CA to be imported in a Peer as configdump
+  - key: include
+    value: string
+    description: Names of items/types to include in the export. The syntax is identical to that of exclude. For items of types that aren't listed, everything is included.
+  - key: exclude
+    value: string
+    description: |-
+      Names of items/types to exclude in the export, separated by semicolon. Type and name is separated by a colon, and wildcards "\*" are allowed. Both are case-insensitive. E.g. exclude="\*:Example CA;cryptotoken:Example\*;systemconfiguration:\*".
+
+      Supported types are: ACMECONFIG/acme-config, AUTOENROLLMENTCONFIG/autoenrollment-config, CA/certification-authorities,  CRYPTOTOKEN/crypto-tokens, PUBLISHER/publishers, APPROVALPROFILE/approval-profiles, CERTPROFILE/certificate-profiles, EEPROFILE/end-entity-profiles, EEPROFILECONFIG/global-endentityprofile-configuration, SERVICE/services, ROLE/admin-roles, KEYBINDING/internal-key-bindings, ADMINPREFS/admin-preferences, OCSPCONFIG/ocsp-configuration, PEERCONNECTOR/peer-connectors, SCEPCONFIG/scep-config, CMPCONFIG/cmp-config, ESTCONFIG/est-config, VALIDATOR/validators, CTLOG/ct-logs, CTCONFIG/global-ct-configuration,  EXTENDEDKEYUSAGE/extended-key-usage, CERTEXTENSION/custom-certificate-extensions,  OAUTHKEY/trusted-oauth-providers, AVAILABLEPROTOCOLS/available-protocols,  EXTERNALACCOUNTBINDING/external-account-bindings, GLOBALCESECORECONFIG/global-cesecore-configuration, OAUTH/allowed-oauth-hostnames, CACONFIG/global-ca-configuration GLOBALCONFIG/global-configuration
+settings: {}
+examples: ./.resources/Get the configuration as a ZIP file-.resources/examples
+order: 1000

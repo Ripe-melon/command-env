@@ -1,0 +1,13 @@
+$kind: http-request
+description: Get the quantity of rather total issued or active certificates
+url: "{{baseUrl}}/v2/certificate/count?isActive=true"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: isActive
+    value: "true"
+    description: true if an active certificates should be counted only
+settings: {}
+examples: ./.resources/get Certificate Count.resources/examples
+order: 1000

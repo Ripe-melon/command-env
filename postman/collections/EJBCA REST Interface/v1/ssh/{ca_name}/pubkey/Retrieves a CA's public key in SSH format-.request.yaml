@@ -1,0 +1,12 @@
+$kind: http-request
+name: Retrieves a CA's public key in SSH format.
+description: Retrieves a CA's public key in SSH format.
+url: "{{baseUrl}}/v1/ssh/:ca_name/pubkey"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  ca_name: string
+settings: {}
+examples: ./.resources/Retrieves a CA's public key in SSH format-.resources/examples
+order: 1000

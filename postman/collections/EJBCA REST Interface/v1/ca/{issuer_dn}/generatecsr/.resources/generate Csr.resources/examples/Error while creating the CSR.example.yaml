@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/ca/:issuer_dn/generatecsr"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: issuer_dn
+      value: string
+      description: the CRL issuers DN (CAs subject DN)
+  body:
+    type: json
+    content: |-
+      {
+        "key_pair": "signKey or GENERATE_NEW",
+        "certificate_chain": [
+          "string",
+          "string"
+        ],
+        "response_format": "DER"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  body:
+    type: text
+    content: ""
+order: 2000

@@ -1,0 +1,102 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v2/certificate/search"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "pagination": {
+          "page_size": 10,
+          "current_page": 1
+        },
+        "sort": {
+          "property": "UPDATE_TIME",
+          "operation": "DESC"
+        },
+        "criteria": [
+          {
+            "property": "CERTIFICATE_PROFILE",
+            "value": "ENDUSER",
+            "operation": "EQUAL"
+          },
+          {
+            "property": "CERTIFICATE_PROFILE",
+            "value": "ENDUSER",
+            "operation": "EQUAL"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "certificates": [
+          {
+            "fingerprint": "123abc456def789ghi123klm456nop789qrs123t",
+            "cAFingerprint": "abc123def456ghi789klm123nop456qrs789tvx1",
+            "certificateProfileId": 1,
+            "endEntityProfileId": 1,
+            "expireDate": 2147483647000,
+            "issuerDN": "CN=ExampleCA",
+            "notBefore": 1659952800011,
+            "revocationDate": -1,
+            "revocationReason": -1,
+            "serialNumber": "1234567890ABCDEF",
+            "status": 20,
+            "subjectAltName": "rfc822Name=john.doe@example.com",
+            "subjectDN": "CN=John Doe,SURNAME=Doe,GIVENNAME=John,C=SE",
+            "subjectKeyId": "z123abc456def789ghi123klm456nop789qrs123",
+            "tag": "string",
+            "type": 1283,
+            "udpateTime": 1659967133000,
+            "username": "JohnDoe",
+            "base64Cert": "VFVsSlIuLi50MkE9PQ==",
+            "certificateRequest": "-----BEGIN CERTIFICATE REQUEST-----\nMIICh...V8shQ==\n-----END CERTIFICATE REQUEST-----",
+            "crlPartitionIndex": 1,
+            "invalidity_date": -1,
+            "certificateProfile": "ENDUSER",
+            "endEntityProfile": "EMPTY"
+          },
+          {
+            "fingerprint": "123abc456def789ghi123klm456nop789qrs123t",
+            "cAFingerprint": "abc123def456ghi789klm123nop456qrs789tvx1",
+            "certificateProfileId": 1,
+            "endEntityProfileId": 1,
+            "expireDate": 2147483647000,
+            "issuerDN": "CN=ExampleCA",
+            "notBefore": 1659952800011,
+            "revocationDate": -1,
+            "revocationReason": -1,
+            "serialNumber": "1234567890ABCDEF",
+            "status": 20,
+            "subjectAltName": "rfc822Name=john.doe@example.com",
+            "subjectDN": "CN=John Doe,SURNAME=Doe,GIVENNAME=John,C=SE",
+            "subjectKeyId": "z123abc456def789ghi123klm456nop789qrs123",
+            "tag": "string",
+            "type": 269,
+            "udpateTime": 1659967133000,
+            "username": "JohnDoe",
+            "base64Cert": "VFVsSlIuLi50MkE9PQ==",
+            "certificateRequest": "-----BEGIN CERTIFICATE REQUEST-----\nMIICh...V8shQ==\n-----END CERTIFICATE REQUEST-----",
+            "crlPartitionIndex": 1,
+            "invalidity_date": -1,
+            "certificateProfile": "ENDUSER",
+            "endEntityProfile": "EMPTY"
+          }
+        ],
+        "pagination_summary": {
+          "page_size": 1860,
+          "current_page": 8879,
+          "total_certs": 108
+        }
+      }
+order: 1000

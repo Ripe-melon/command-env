@@ -1,0 +1,22 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v2/certificate/count?isActive=true"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: isActive
+      value: "true"
+      description: true if an active certificates should be counted only
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "count": 1054
+      }
+order: 1000

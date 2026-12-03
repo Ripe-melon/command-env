@@ -1,0 +1,30 @@
+$kind: http-request
+name: Searches for end entity confirming given criteria.
+description: Insert as many search criteria as needed. A reference about allowed values for criteria could be found below, under SearchEndEntityCriteriaRestRequest model.
+url: "{{baseUrl}}/v1/endentity/search"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "max_number_of_results": 10,
+      "current_page": 0,
+      "criteria": [
+        {
+          "property": "END_ENTITY_PROFILE",
+          "value": "exampleUsername",
+          "operation": "LIKE"
+        },
+        {
+          "property": "STATUS",
+          "value": "exampleUsername",
+          "operation": "EQUAL"
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Searches for end entity confirming given criteria-.resources/examples
+order: 1000

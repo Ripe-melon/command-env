@@ -1,0 +1,90 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/certificate/search"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "max_number_of_results": 10,
+        "criteria": [
+          {
+            "property": "CERTIFICATE_PROFILE",
+            "value": "ENDUSER",
+            "operation": "EQUAL"
+          },
+          {
+            "property": "CERTIFICATE_PROFILE",
+            "value": "ENDUSER",
+            "operation": "EQUAL"
+          }
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "certificates": [
+            {
+              "certificate": "TUlJRFh6Q0NBLi4uZVcxWnJvMD0=",
+              "serial_number": "1234567890ABCDEF",
+              "response_format": "DER",
+              "certificate_chain": [
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd",
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd"
+              ],
+              "certificate_profile": "ENDUSER",
+              "end_entity_profile": "ExampleEEP"
+            },
+            {
+              "certificate": "TUlJRFh6Q0NBLi4uZVcxWnJvMD0=",
+              "serial_number": "1234567890ABCDEF",
+              "response_format": "DER",
+              "certificate_chain": [
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd",
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd"
+              ],
+              "certificate_profile": "ENDUSER",
+              "end_entity_profile": "ExampleEEP"
+            }
+          ],
+          "more_results": true
+        },
+        {
+          "certificates": [
+            {
+              "certificate": "TUlJRFh6Q0NBLi4uZVcxWnJvMD0=",
+              "serial_number": "1234567890ABCDEF",
+              "response_format": "DER",
+              "certificate_chain": [
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd",
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd"
+              ],
+              "certificate_profile": "ENDUSER",
+              "end_entity_profile": "ExampleEEP"
+            },
+            {
+              "certificate": "TUlJRFh6Q0NBLi4uZVcxWnJvMD0=",
+              "serial_number": "1234567890ABCDEF",
+              "response_format": "DER",
+              "certificate_chain": [
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd",
+                "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd"
+              ],
+              "certificate_profile": "ENDUSER",
+              "end_entity_profile": "ExampleEEP"
+            }
+          ],
+          "more_results": false
+        }
+      ]
+order: 1000

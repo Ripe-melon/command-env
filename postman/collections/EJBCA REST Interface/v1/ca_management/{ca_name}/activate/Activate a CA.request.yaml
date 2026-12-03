@@ -1,0 +1,11 @@
+$kind: http-request
+description: Activates CA with given name
+url: "{{baseUrl}}/v1/ca_management/:ca_name/activate"
+method: PUT
+pathVariables:
+  - key: ca_name
+    value: string
+    description: Name of the CA to activate
+settings: {}
+examples: ./.resources/Activate a CA.resources/examples
+order: 1000

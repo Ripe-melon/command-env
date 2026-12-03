@@ -1,0 +1,11 @@
+$kind: http-request
+description: Deactivates CA with given name
+url: "{{baseUrl}}/v1/ca_management/:ca_name/deactivate"
+method: PUT
+pathVariables:
+  - key: ca_name
+    value: string
+    description: Name of the CA to deactivate
+settings: {}
+examples: ./.resources/Deactivate a CA.resources/examples
+order: 1000

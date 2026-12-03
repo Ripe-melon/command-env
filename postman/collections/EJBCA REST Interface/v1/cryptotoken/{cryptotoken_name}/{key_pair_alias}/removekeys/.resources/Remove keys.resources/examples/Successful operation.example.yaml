@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/:key_pair_alias/removekeys"
+  method: POST
+  pathVariables:
+    - key: cryptotoken_name
+      value: string
+      description: Name of the token to remove keys for.
+    - key: key_pair_alias
+      value: string
+      description: Alias for the key to be removed from the crypto token.
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

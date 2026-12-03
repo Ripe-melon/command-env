@@ -1,0 +1,36 @@
+$kind: http-request
+name: Searches for certificates confirming given criteria and pagination.
+description: Insert as many search criteria as needed. A reference about allowed values for criteria could be found below, under SearchCertificateCriteriaRestRequestV2 model. Use -1 for current_page to get total number of certificate for the request criteria.
+url: "{{baseUrl}}/v2/certificate/search"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "pagination": {
+        "page_size": 10,
+        "current_page": 1
+      },
+      "sort": {
+        "property": "UPDATE_TIME",
+        "operation": "DESC"
+      },
+      "criteria": [
+        {
+          "property": "CERTIFICATE_PROFILE",
+          "value": "ENDUSER",
+          "operation": "EQUAL"
+        },
+        {
+          "property": "CERTIFICATE_PROFILE",
+          "value": "ENDUSER",
+          "operation": "EQUAL"
+        }
+      ]
+    }
+settings: {}
+examples: ./.resources/Searches for certificates confirming given criteria and paginati.resources/examples
+order: 1000

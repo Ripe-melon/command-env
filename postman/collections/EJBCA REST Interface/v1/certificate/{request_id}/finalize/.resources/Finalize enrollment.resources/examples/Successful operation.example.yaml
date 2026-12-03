@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/certificate/:request_id/finalize"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  pathVariables:
+    - key: request_id
+      value: "2119"
+      description: Approval request id
+  body:
+    type: json
+    content: |-
+      {
+        "response_format": "P12",
+        "password": "foo123",
+        "key_alg": "RSA",
+        "key_spec": "4096"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "certificate": "TUlJRFh6Q0NBLi4uZVcxWnJvMD0=",
+        "serial_number": "1234567890ABCDEF",
+        "response_format": "DER",
+        "certificate_chain": [
+          "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd",
+          "WyJBQkMxMjNlZmcuLi4zNDV4eXowPSJd"
+        ],
+        "certificate_profile": "ENDUSER",
+        "end_entity_profile": "ExampleEEP"
+      }
+order: 1000

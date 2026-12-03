@@ -1,0 +1,32 @@
+$kind: http-request
+description: Revokes the specified certificate, changes revocation reason for an already revoked certificate, sets invalidity or revocation date
+url: "{{baseUrl}}/v1/certificate/:issuer_dn/:certificate_serial_number/revoke?reason=string&date=string&invalidity_date=string"
+method: PUT
+headers:
+  Accept: application/json
+queryParams:
+  - key: reason
+    value: string
+    description: |-
+      Valid RFC5280 reason. One of
+       NOT_REVOKED, UNSPECIFIED ,KEY_COMPROMISE,
+       CA_COMPROMISE, AFFILIATION_CHANGED, SUPERSEDED, CESSATION_OF_OPERATION,
+       CERTIFICATE_HOLD, REMOVE_FROM_CRL, PRIVILEGES_WITHDRAWN, AA_COMPROMISE 
+
+       Only KEY_COMPROMISE is allowed for new revocation reason if revocation reason is to be changed.
+  - key: date
+    value: string
+    description: ISO 8601 Date string, eg. '2018-06-15T14:07:09Z'
+  - key: invalidity_date
+    value: string
+    description: ISO 8601 Date string, eg. '2018-06-15T14:07:09Z'. Will be ignored with revocation reason REMOVE_FROM_CRL
+pathVariables:
+  - key: issuer_dn
+    value: string
+    description: Subject DN of the issuing CA
+  - key: certificate_serial_number
+    value: string
+    description: Hex serial number (without prefix, e.g. '00')
+settings: {}
+examples: ./.resources/Revokes the specified certificate.resources/examples
+order: 1000

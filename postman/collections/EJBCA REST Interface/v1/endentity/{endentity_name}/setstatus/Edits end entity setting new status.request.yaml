@@ -1,0 +1,21 @@
+$kind: http-request
+description: Edit status, password and token type of related end entity
+url: "{{baseUrl}}/v1/endentity/:endentity_name/setstatus"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: endentity_name
+    value: string
+    description: Name of the end entity to edit status for
+body:
+  type: json
+  content: |-
+    {
+      "password": "foo123",
+      "token": "USERGENERATED",
+      "status": "NEW"
+    }
+settings: {}
+examples: ./.resources/Edits end entity setting new status.resources/examples
+order: 1000

@@ -1,0 +1,51 @@
+$kind: http-request
+name: Enrollment with client generated keys, using CSR subject.
+description: |-
+  Enroll for a certificate given a PEM encoded PKCS#10 CSR. 
+  Response Format is 'DER' (default when excluded) or 'PKCS7' in base64 encoded PEM format
+url: "{{baseUrl}}/v1/certificate/pkcs10enroll"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "certificate_request": "MIICh...V8shQ== OR -----BEGIN CERTIFICATE REQUEST-----\nMIICh...V8shQ==\n-----END CERTIFICATE REQUEST-----",
+      "certificate_profile_name": "ENDUSER",
+      "end_entity_profile_name": "ExampleEEP",
+      "certificate_authority_name": "ExampleCA",
+      "username": "JohnDoe",
+      "password": "foo123",
+      "account_binding_id": "1234567890",
+      "include_chain": false,
+      "email": "john.doe@example.com",
+      "response_format": "DER",
+      "subject_dn": "CN=John Doe,SURNAME=Doe,GIVENNAME=John,C=SE",
+      "extension_data": [
+        {
+          "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+          "value": "3003020105/2022-12-13 00:00:00"
+        },
+        {
+          "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+          "value": "3003020105/2022-12-13 00:00:00"
+        }
+      ],
+      "custom_data": [
+        {
+          "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+          "value": "3003020105/2022-12-13 00:00:00"
+        },
+        {
+          "name": "1.3.6.1.5.5.7.1.24/customdata_STARTTIME",
+          "value": "3003020105/2022-12-13 00:00:00"
+        }
+      ],
+      "start_time": "ISO 8601 Date string, eg. '2023-06-15 14:07:09'",
+      "end_time": "ISO 8601 Date string, eg. '2023-06-15 14:07:09'"
+    }
+settings: {}
+examples: ./.resources/Enrollment with client generated keys, using CSR subject-.resources/examples
+order: 1000

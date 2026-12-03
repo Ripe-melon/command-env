@@ -1,0 +1,23 @@
+$kind: http-request
+description: Returns approval data for to the current admin.
+url: "{{baseUrl}}/v1/approval/search"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "searching_waiting": true,
+      "searching_processed": true,
+      "searching_expired": true,
+      "created_on_or_after": "2017-01-01",
+      "created_on_or_before": "2017-01-01",
+      "days_requests_expire_in": "100",
+      "subject_dn": "CN=John Doe,SURNAME=Doe,GIVENNAME=John,C=SE",
+      "email": "john@doe.com"
+    }
+settings: {}
+examples: ./.resources/Get the approval data for this admin.resources/examples
+order: 1000

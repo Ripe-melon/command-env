@@ -1,0 +1,10 @@
+$kind: http-request
+name: List of authorized end entity profiles for the current admin.
+description: Returns list of all authorized end entity profiles for the current admin token
+url: "{{baseUrl}}/v2/endentity/profiles/authorized"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/List of authorized end entity profiles for the current admin-.resources/examples
+order: 1000

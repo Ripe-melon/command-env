@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/ca?includeExternal=true"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: includeExternal
+      value: "true"
+      description: true to get external (i.e. imported) cartificates, false to not get external (i.e. imported) certificates
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "certificate_authorities": [
+          {
+            "id": 12345678,
+            "name": "ExampleCA",
+            "subject_dn": "CN=ExampleCA,O=Sample,C=SE",
+            "issuer_dn": "CN=ExampleCA,O=Sample,C=SE",
+            "expiration_date": "2038-01-19T03:14:07Z",
+            "external": true,
+            "ca_type": "X509"
+          },
+          {
+            "id": 12345678,
+            "name": "ExampleCA",
+            "subject_dn": "CN=ExampleCA,O=Sample,C=SE",
+            "issuer_dn": "CN=ExampleCA,O=Sample,C=SE",
+            "expiration_date": "2038-01-19T03:14:07Z",
+            "external": true,
+            "ca_type": "X509"
+          }
+        ]
+      }
+order: 1000

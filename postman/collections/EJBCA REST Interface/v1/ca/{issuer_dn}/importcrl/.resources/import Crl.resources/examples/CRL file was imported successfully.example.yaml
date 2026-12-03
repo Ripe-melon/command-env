@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/ca/:issuer_dn/importcrl"
+  method: POST
+  headers:
+    Content-Type: multipart/form-data
+  pathVariables:
+    - key: issuer_dn
+      value: string
+      description: the CRL issuers DN (CAs subject DN)
+  body:
+    type: formdata
+    content:
+      - type: text
+        key: crlPartitionIndex
+        value: "0"
+        description: CRL partition index
+      - type: file
+        key: crlFile
+        src: []
+        description: CRL file in DER format
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

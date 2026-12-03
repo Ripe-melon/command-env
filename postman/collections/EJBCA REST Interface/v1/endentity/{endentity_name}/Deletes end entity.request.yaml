@@ -1,0 +1,11 @@
+$kind: http-request
+description: Deletes specified end entity and keeps certificate information untouched, if end entity does not exist success is still returned
+url: "{{baseUrl}}/v1/endentity/:endentity_name"
+method: DELETE
+pathVariables:
+  - key: endentity_name
+    value: string
+    description: Name of the end entity
+settings: {}
+examples: ./.resources/Deletes end entity.resources/examples
+order: 3000

@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/activate"
+  method: PUT
+  headers:
+    Content-Type: "*/*"
+  pathVariables:
+    - key: cryptotoken_name
+      value: string
+      description: Name of the token to activate
+  body:
+    type: text
+    content: |-
+      {
+        "activation_code": "foo123"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

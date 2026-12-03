@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/certificate/certificaterequest"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "certificate_request": "MIICh...V8shQ== OR -----BEGIN CERTIFICATE REQUEST-----\nMIICh...V8shQ==\n-----END CERTIFICATE REQUEST-----",
+        "username": "JohnDoe",
+        "password": "foo123",
+        "include_chain": true,
+        "certificate_authority_name": "ExampleCA",
+        "certificate_request_type": "PUBLICKEY, PKCS10, CRMF, SPKAC, or CVC"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "certificate": "TUlJRFh6Q0NBLi4uZVcxWnJvMD0=",
+        "serial_number": "1234567890ABCDEF",
+        "response_format": "DER",
+        "certificate_chain": [
+          "WyJNSUkxMjNlZmcuLi4zNDV4eXowPSJd",
+          "WyJNSUkxMjNlZmcuLi4zNDV4eXowPSJd"
+        ]
+      }
+order: 1000

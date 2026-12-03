@@ -1,0 +1,11 @@
+$kind: http-request
+description: "Returns End Entity Profile configurations: List of available CAs, list of available Certificate Profiles."
+url: "{{baseUrl}}/v2/endentity/profile/:endentity_profile_name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  endentity_profile_name: string
+settings: {}
+examples: ./.resources/Get End Entity Profile content.resources/examples
+order: 1000

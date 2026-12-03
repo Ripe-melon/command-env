@@ -1,0 +1,5 @@
+$kind: collection
+name: EJBCA REST Interface
+description: API reference documentation.
+variables:
+  baseUrl: /ejbca/ejbca-rest-api

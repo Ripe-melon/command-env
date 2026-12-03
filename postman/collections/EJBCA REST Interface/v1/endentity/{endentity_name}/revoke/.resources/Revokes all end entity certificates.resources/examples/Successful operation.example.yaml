@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/endentity/:endentity_name/revoke"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: endentity_name
+      value: string
+      description: Name of the end entity
+  body:
+    type: json
+    content: |-
+      {
+        "reason_code": 2,
+        "delete": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  body:
+    type: text
+    content: ""
+order: 1000

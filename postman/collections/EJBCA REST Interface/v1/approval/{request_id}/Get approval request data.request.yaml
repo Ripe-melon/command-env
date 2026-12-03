@@ -1,0 +1,13 @@
+$kind: http-request
+description: "Returns the specified approval request. "
+url: "{{baseUrl}}/v1/approval/:request_id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: request_id
+    value: "12345"
+    description: The ID of the approval request
+settings: {}
+examples: ./.resources/Get approval request data.resources/examples
+order: 3000

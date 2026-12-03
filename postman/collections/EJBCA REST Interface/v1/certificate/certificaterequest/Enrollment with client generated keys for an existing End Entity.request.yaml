@@ -1,0 +1,21 @@
+$kind: http-request
+description: Enroll for a certificate given a PEM encoded  PUBLICKEY, PKCS10, CRMF, SPKAC, or CVC.
+url: "{{baseUrl}}/v1/certificate/certificaterequest"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "certificate_request": "MIICh...V8shQ== OR -----BEGIN CERTIFICATE REQUEST-----\nMIICh...V8shQ==\n-----END CERTIFICATE REQUEST-----",
+      "username": "JohnDoe",
+      "password": "foo123",
+      "include_chain": true,
+      "certificate_authority_name": "ExampleCA",
+      "certificate_request_type": "PUBLICKEY, PKCS10, CRMF, SPKAC, or CVC"
+    }
+settings: {}
+examples: ./.resources/Enrollment with client generated keys for an existing End Entity.resources/examples
+order: 1000

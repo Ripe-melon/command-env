@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/approval/:request_id/status"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: request_id
+      value: "12345"
+      description: The ID of the approval request
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "request_id": 12345,
+        "status": "PENDING"
+      }
+order: 1000

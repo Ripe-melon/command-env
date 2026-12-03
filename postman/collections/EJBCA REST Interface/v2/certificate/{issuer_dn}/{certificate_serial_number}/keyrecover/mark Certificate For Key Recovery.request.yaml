@@ -1,0 +1,14 @@
+$kind: http-request
+description: Marks certificate for  key recovery.
+url: "{{baseUrl}}/v2/certificate/:issuer_dn/:certificate_serial_number/keyrecover"
+method: PUT
+pathVariables:
+  - key: issuer_dn
+    value: string
+    description: Subject DN of the issuing CA
+  - key: certificate_serial_number
+    value: string
+    description: Hex serial number (without prefix, e.g. '00')
+settings: {}
+examples: ./.resources/mark Certificate For Key Recovery.resources/examples
+order: 1000

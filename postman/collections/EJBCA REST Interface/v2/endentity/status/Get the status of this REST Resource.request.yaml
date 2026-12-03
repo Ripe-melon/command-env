@@ -1,0 +1,9 @@
+$kind: http-request
+description: Returns status, API version and EJBCA version.
+url: "{{baseUrl}}/v2/endentity/status"
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Get the status of this REST Resource.resources/examples
+order: 1000

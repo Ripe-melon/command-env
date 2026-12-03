@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v2/endentity/profiles/authorized"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "end_entitie_profiles": [
+          {
+            "name": "ExampleEEP",
+            "id": 1234567890,
+            "description": "Example End Entity profile"
+          },
+          {
+            "name": "ExampleEEP",
+            "id": 1234567890,
+            "description": "Example End Entity profile"
+          }
+        ]
+      }
+order: 1000

@@ -1,0 +1,19 @@
+$kind: http-example
+name: General error, while trying to mark the certificate for key recovery
+request:
+  url: "{{baseUrl}}/v2/certificate/:issuer_dn/:certificate_serial_number/keyrecover"
+  method: PUT
+  pathVariables:
+    - key: issuer_dn
+      value: string
+      description: Subject DN of the issuing CA
+    - key: certificate_serial_number
+      value: string
+      description: Hex serial number (without prefix, e.g. '00')
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  body:
+    type: text
+    content: ""
+order: 2000

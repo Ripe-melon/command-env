@@ -1,0 +1,20 @@
+$kind: http-request
+description: Returns the latest CRL issued by this CA
+url: "{{baseUrl}}/v1/ca/:issuer_dn/getLatestCrl?deltaCrl=true&crlPartitionIndex=0"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: deltaCrl
+    value: "true"
+    description: true to get the latest deltaCRL, false to get the latest complete CRL
+  - key: crlPartitionIndex
+    value: "0"
+    description: the CRL partition index
+pathVariables:
+  - key: issuer_dn
+    value: string
+    description: the CRL issuers DN (CAs subject DN)
+settings: {}
+examples: ./.resources/get Latest Crl.resources/examples
+order: 1000

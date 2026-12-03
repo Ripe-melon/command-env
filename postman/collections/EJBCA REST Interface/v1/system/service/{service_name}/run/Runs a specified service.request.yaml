@@ -1,0 +1,11 @@
+$kind: http-request
+description: Run service with the provided name
+url: "{{baseUrl}}/v1/system/service/:service_name/run"
+method: PUT
+pathVariables:
+  - key: service_name
+    value: string
+    description: Name of the service to run
+settings: {}
+examples: ./.resources/Runs a specified service.resources/examples
+order: 1000

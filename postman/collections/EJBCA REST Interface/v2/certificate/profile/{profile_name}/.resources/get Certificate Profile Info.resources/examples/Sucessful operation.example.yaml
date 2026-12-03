@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v2/certificate/profile/:profile_name"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    profile_name: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "certificate_profile_id": 1187,
+        "available_key_algs": [
+          "string",
+          "string"
+        ],
+        "available_alt_key_algs": [
+          "string",
+          "string"
+        ],
+        "available_bit_lenghts": [
+          2717,
+          8371
+        ],
+        "available_ecdsa_curves": [
+          "string",
+          "string"
+        ],
+        "available_cas": [
+          "string",
+          "string"
+        ],
+        "key_usages": [
+          9987,
+          38
+        ],
+        "extended_key_usages": [
+          "string",
+          "string"
+        ],
+        "validity": "string"
+      }
+order: 1000

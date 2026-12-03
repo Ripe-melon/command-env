@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v2/endentity/profile/:endentity_profile_name"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    endentity_profile_name: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "end_entity_profile_name": "ExampleEEP",
+        "available_cas": [
+          "ExampleCA"
+        ],
+        "available_certificate_profiles": [
+          "ENDUSER"
+        ],
+        "subject_distinguished_name_fields": [
+          "CN"
+        ],
+        "subject_alternative_name_fields": [
+          "RFC822NAME"
+        ]
+      }
+order: 1000

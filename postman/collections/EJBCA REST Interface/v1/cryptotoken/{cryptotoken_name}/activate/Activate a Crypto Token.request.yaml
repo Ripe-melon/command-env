@@ -1,0 +1,19 @@
+$kind: http-request
+description: Activates Crypto Token given name and activation code
+url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/activate"
+method: PUT
+headers:
+  Content-Type: "*/*"
+pathVariables:
+  - key: cryptotoken_name
+    value: string
+    description: Name of the token to activate
+body:
+  type: text
+  content: |-
+    {
+      "activation_code": "foo123"
+    }
+settings: {}
+examples: ./.resources/Activate a Crypto Token.resources/examples
+order: 1000

@@ -1,0 +1,22 @@
+$kind: http-request
+description: Generates a key pair given crypto token name, key pair alias, key algorithm and key specification, i.e. RSA 4096 or ECDSA secp256r1.
+url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/generatekeys"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: cryptotoken_name
+    value: string
+    description: Name of the token to generate keys for
+body:
+  type: json
+  content: |-
+    {
+      "key_pair_alias": "signKey",
+      "key_alg": "RSA",
+      "key_spec": "4096",
+      "key_usage": "SIGN"
+    }
+settings: {}
+examples: ./.resources/Generate keys.resources/examples
+order: 1000

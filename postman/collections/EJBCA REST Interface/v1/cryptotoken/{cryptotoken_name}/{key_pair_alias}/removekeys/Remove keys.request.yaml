@@ -1,0 +1,14 @@
+$kind: http-request
+description: Remove a key pair given crypto token name and key pair alias to be removed.
+url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/:key_pair_alias/removekeys"
+method: POST
+pathVariables:
+  - key: cryptotoken_name
+    value: string
+    description: Name of the token to remove keys for.
+  - key: key_pair_alias
+    value: string
+    description: Alias for the key to be removed from the crypto token.
+settings: {}
+examples: ./.resources/Remove keys.resources/examples
+order: 1000

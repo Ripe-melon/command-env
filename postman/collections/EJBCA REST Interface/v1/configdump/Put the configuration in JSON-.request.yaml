@@ -1,0 +1,33 @@
+$kind: http-request
+name: Put the configuration in JSON.
+description: "Note: for importing external-account-bindings, when the import is done, result might not show up on the GUI. In that case, clear the browser cache and navigate to the page again."
+url: "{{baseUrl}}/v1/configdump?ignoreerrors=false&initialize=false&continue=false&overwrite=abort&resolve=abort&expand=false"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  - key: ignoreerrors
+    value: "false"
+    description: Add to warnings instead of aborting on errors.
+  - key: initialize
+    value: "false"
+    description: Generate initial certificate for CAs on import
+  - key: continue
+    value: "false"
+    description: Continue on errors. Default is to abort.
+  - key: overwrite
+    value: abort
+    description: How to handle already existing configuration. Options are abort,skip,yes
+  - key: resolve
+    value: abort
+    description: How to resolve missing references. Options are abort,skip,default
+  - key: expand
+    value: "false"
+    description: Expand variables by replacing references in form ${VARIABLE_NAME} with values of matching environment variables, e.g. VARIABLE_NAME.
+body:
+  type: json
+  content: string
+settings: {}
+examples: ./.resources/Put the configuration in JSON-.resources/examples
+order: 5000

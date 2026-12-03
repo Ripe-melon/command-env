@@ -1,0 +1,19 @@
+$kind: http-request
+description: List of certificates expiring within specified number of days
+url: "{{baseUrl}}/v1/certificate/expire?days=4206&offset=2119&maxNumberOfResults=2119"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: days
+    value: "4206"
+    description: Request certificates expiring within this number of days
+  - key: offset
+    value: "2119"
+    description: Next offset to display results of, if maxNumberOfResults is exceeded. Starts from 0.
+  - key: maxNumberOfResults
+    value: "2119"
+    description: Maximum number of certificates to display. If result exceeds this value. Modify 'offset' to retrieve more results
+settings: {}
+examples: ./.resources/Get a list of certificates that are about to expire.resources/examples
+order: 1000

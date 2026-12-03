@@ -1,0 +1,16 @@
+$kind: http-request
+description: Checks revocation status of the specified certificate
+url: "{{baseUrl}}/v1/certificate/:issuer_dn/:certificate_serial_number/revocationstatus"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: issuer_dn
+    value: string
+    description: Subject DN of the issuing CA
+  - key: certificate_serial_number
+    value: string
+    description: hex serial number (without prefix, e.g. '00')
+settings: {}
+examples: ./.resources/Checks revocation status of the specified certificate.resources/examples
+order: 1000

@@ -1,0 +1,17 @@
+$kind: http-request
+description: Create CRL (main, partition and delta) issued by this CA. Operation will only be called on local CA's for this EJBCA instance, not on upstream instances that this instance is acting as RA/VA for.
+url: "{{baseUrl}}/v1/ca/:issuer_dn/createcrl?deltacrl=true"
+method: POST
+headers:
+  Accept: application/json
+queryParams:
+  - key: deltacrl
+    value: "true"
+    description: true to create the deltaCRL, false to create the base CRL
+pathVariables:
+  - key: issuer_dn
+    value: string
+    description: the CRL issuers DN (CAs subject DN)
+settings: {}
+examples: ./.resources/create Crl.resources/examples
+order: 1000

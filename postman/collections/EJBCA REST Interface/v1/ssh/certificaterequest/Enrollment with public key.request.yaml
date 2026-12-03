@@ -1,0 +1,33 @@
+$kind: http-request
+description: Enroll for a ssh certificate.
+url: "{{baseUrl}}/v1/ssh/certificaterequest"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "end_entity_profile": "ExampleEEP",
+      "certificate_profile": "ENDUSER",
+      "certificate_authority": "ExampleCA",
+      "key_id": "ski-02",
+      "comment": "Yellow fish under blue water",
+      "public_key": "ssh-rsa AAA...EWj",
+      "principals": [
+        "Wishman",
+        "Bradman"
+      ],
+      "critical_options": {
+        "force_command": "./init.sh",
+        "source_address": "1.2.3.0/24,1.10.10.1/32"
+      },
+      "username": "JohnDoe",
+      "password": "foo123",
+      "not_before": "ISO 8601 Date string, eg. '2023-06-15T14:07:09Z'",
+      "not_after": "ISO 8601 Date string, eg. '2024-06-15T14:07:09Z'"
+    }
+settings: {}
+examples: ./.resources/Enrollment with public key.resources/examples
+order: 1000

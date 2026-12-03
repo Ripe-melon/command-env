@@ -1,0 +1,41 @@
+$kind: http-request
+name: Put the configuration as a ZIP file.
+url: "{{baseUrl}}/v1/configdump/configdump.zip?expand=false"
+method: POST
+headers:
+  Content-Type: multipart/form-data
+  Accept: application/json
+queryParams:
+  - key: expand
+    value: "false"
+    description: Expand variables by replacing references in form ${CONFIGDUMP_VARIABLE_NAME} with values of matching environment variables, e.g. CONFIGDUMP_VARIABLE_NAME (prefix should stay).
+body:
+  type: formdata
+  content:
+    - type: file
+      key: zipfile
+      src: []
+      description: A zipfile containing directories of YAML files.
+    - type: text
+      key: ignoreerrors
+      value: "false"
+      description: Add to warnings instead of aborting on errors.
+    - type: text
+      key: initialize
+      value: "false"
+      description: Generate initial certificate for CAs on import
+    - type: text
+      key: continue
+      value: "false"
+      description: Continue on errors. Default is to abort.
+    - type: text
+      key: overwrite
+      value: abort
+      description: How to handle already existing configuration. Options are abort,skip,yes
+    - type: text
+      key: resolve
+      value: abort
+      description: How to resolve missing references. Options are abort,skip,default
+settings: {}
+examples: ./.resources/Put the configuration as a ZIP file-.resources/examples
+order: 2000

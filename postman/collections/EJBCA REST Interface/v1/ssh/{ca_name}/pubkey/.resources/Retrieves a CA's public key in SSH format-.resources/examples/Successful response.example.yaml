@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/v1/ssh/:ca_name/pubkey"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    ca_name: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "ca_name": "ExampleCA",
+        "response": "ssh-rsa AAAAB...QxLwx SshCA"
+      }
+order: 1000

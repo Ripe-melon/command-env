@@ -1,0 +1,11 @@
+$kind: http-request
+description: Get Certificate Profile Info.
+url: "{{baseUrl}}/v2/certificate/profile/:profile_name"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  profile_name: string
+settings: {}
+examples: ./.resources/get Certificate Profile Info.resources/examples
+order: 1000

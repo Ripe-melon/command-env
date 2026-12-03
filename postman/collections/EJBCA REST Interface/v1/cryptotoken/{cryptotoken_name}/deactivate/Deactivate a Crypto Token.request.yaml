@@ -1,0 +1,11 @@
+$kind: http-request
+description: Deactivates Crypto Token given name
+url: "{{baseUrl}}/v1/cryptotoken/:cryptotoken_name/deactivate"
+method: PUT
+pathVariables:
+  - key: cryptotoken_name
+    value: string
+    description: Name of the token to deactivate
+settings: {}
+examples: ./.resources/Deactivate a Crypto Token.resources/examples
+order: 1000

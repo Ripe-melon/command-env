@@ -1,0 +1,8 @@
+$kind: http-request
+description: Get PEM file with the active CA certificate chain
+url: "{{baseUrl}}/v1/ca/:subject_dn/certificate/download"
+method: GET
+pathVariables:
+  subject_dn: string
+settings: {}
+order: 1000
