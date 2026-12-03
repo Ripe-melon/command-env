@@ -1,6 +1,7 @@
 # Hemligheter
 .env
 *.env
+.env.*
 
 # Certifikat, nycklar och keystores
 *.key
@@ -10,6 +11,30 @@
 *.pfx
 *.jks
 *truststore*
+keycloak/certs/
+
+# Licenser och Command-konfiguration (.cmscfg = konfigurationsguidens datafil)
+*.cmslicense
+*.cmscfg
+**/license/
+
+# Databasdumpar och backuper
+*.sql
+*.bak
+*.dump
+
+# Tredjepartsbinärer: Remote File-extensionen (version och config-ändring står i statusdokumentet)
+orchestrator/extensions/
+
+# Postman: globals och environments kan innehålla tokens och secrets
+postman/globals/
+postman/environments/
+
+# Lokala kopior (CE-versionen finns redan i git-historiken)
+ejbca/compose.yaml.ce-*
 
 # Data från containrar
 data/
+
+# macOS
+.DS_Store
